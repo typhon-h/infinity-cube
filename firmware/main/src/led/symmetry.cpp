@@ -73,6 +73,15 @@ void symmetry_vertex()
  */
 void symmetry_mirror()
 {
+    String segment1Z = "1Z";
+    String segment2Z = "2Z";
+    String segment4Z = "4Z";
+    String segment5Z = "5Z";
+    String segment2X = "2X";
+    String segment3X = "3X";
+    String segment5X = "5X";
+    String segment6X = "6X";
+
     for (int segment = 0; segment < NUM_SEGMENTS; segment++)
     {
         FFXSegment *seg = segments[segment].segment;
@@ -80,17 +89,17 @@ void symmetry_mirror()
     }
 
     FFXSegment *toInvert[] = {
-        fxctrlr.findSegment("1Z"),
-        fxctrlr.findSegment("2Z"),
+        fxctrlr.findSegment(segment1Z),
+        fxctrlr.findSegment(segment2Z),
 
-        fxctrlr.findSegment("4Z"),
-        fxctrlr.findSegment("5Z"),
+        fxctrlr.findSegment(segment4Z),
+        fxctrlr.findSegment(segment5Z),
 
-        fxctrlr.findSegment("2X"),
-        fxctrlr.findSegment("3X"),
+        fxctrlr.findSegment(segment2X),
+        fxctrlr.findSegment(segment3X),
 
-        fxctrlr.findSegment("5X"),
-        fxctrlr.findSegment("6X")};
+        fxctrlr.findSegment(segment5X),
+        fxctrlr.findSegment(segment6X)};
 
     for (int i = 0; i < sizeof(toInvert) / sizeof(toInvert[0]); i++)
     {
@@ -104,6 +113,11 @@ void symmetry_mirror()
  */
 void symmetry_cyclic()
 {
+    String segment4X = "4X";
+    String segment7X = "7X";
+    String segment2X = "2X";
+    String segment3X = "3X";
+
     for (int segment = 0; segment < NUM_SEGMENTS; segment++)
     {
         FFXSegment *seg = segments[segment].segment;
@@ -111,11 +125,11 @@ void symmetry_cyclic()
     }
 
     FFXSegment *toInvert[] = {
-        fxctrlr.findSegment("4X"),
-        fxctrlr.findSegment("7X"),
+        fxctrlr.findSegment(segment4X),
+        fxctrlr.findSegment(segment7X),
 
-        fxctrlr.findSegment("2X"),
-        fxctrlr.findSegment("3X"),
+        fxctrlr.findSegment(segment2X),
+        fxctrlr.findSegment(segment3X),
     };
 
     for (int i = 0; i < sizeof(toInvert) / sizeof(toInvert[0]); i++)
@@ -126,7 +140,7 @@ void symmetry_cyclic()
 
 /**
  * @brief Get the string name of a symmetry
- * 
+ *
  * @param symmetry symmetry to retrieve name of
  * @return std::string string name of the symmetry
  */
