@@ -4,6 +4,8 @@
 #include "src/server/server.h"
 #include "src/server/alexa.h"
 
+#define IS_DEBUG 0 // Boolean to enable serial logging
+
 Preferences preferences;
 
 void setup()
@@ -12,7 +14,9 @@ void setup()
   delay(3000);
 
   // Initialise Serial for the simulator
+  #if IS_DEBUG
   Serial.begin(115200);
+  #endif
 
   // Initialize the LEDs
   led_setup();

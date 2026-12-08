@@ -83,6 +83,7 @@ void CFastLED::show(uint8_t scale)
         }
         pCur->showLeds(scale);
         pCur->setDither(d);
+        #if IS_DEBUG
         for (int i = 0; i < pCur->m_nLeds; i++)
         {
             Serial.print((uint8_t)((pCur->m_Data)[i].r));
@@ -92,9 +93,12 @@ void CFastLED::show(uint8_t scale)
             Serial.print((uint8_t)((pCur->m_Data)[i].b));
             Serial.print(',');
         }
+        #endif
         pCur = pCur->next();
     }
+    #if IS_DEBUG
     Serial.print('\n');
+    #endif
     countFPS();
 }
 
