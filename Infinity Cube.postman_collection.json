@@ -1,0 +1,223 @@
+{
+  "info": {
+    "_postman_id": "f7465991-ab17-4cd5-9170-567c7683e7fb",
+    "name": "Infinity Cube",
+    "description": "Infinity Cube API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60795264",
+    "_collection_link": "https://go.postman.co/collection/60795264-f7465991-ab17-4cd5-9170-567c7683e7fb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get Cube State",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/led",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "led"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Set Cube State",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/led?power=1&intensity=254",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "led"
+          ],
+          "query": [
+            {
+              "key": "power",
+              "value": "1",
+              "description": "Boolean 0 is off | 1 is on"
+            },
+            {
+              "key": "intensity",
+              "value": "254",
+              "description": "Integer 0-254 (NOT 255)"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Effect State",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/led/effect",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "led",
+            "effect"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Set Effect State",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/led/effect?name=0&speed=220&symmetry=0&direction=0&dot_width=1&dot_spacing=1&dotBlur=1&motion_range=10&color1=FF0000&color2=0000FF&color3=0000FF&color4=FF0000",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "led",
+            "effect"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "0",
+              "description": "Integer (click to expand)\n0 chase \n1 cycle \n2 cylon \n3 juggle \n4 motion \n5 pacifica \n6 palette \n7 rainbow \n8 solid \n9 twinkle"
+            },
+            {
+              "key": "speed",
+              "value": "220",
+              "description": "Integer 0-255"
+            },
+            {
+              "key": "symmetry",
+              "value": "0",
+              "description": "Integer (click to expand)\n0 none \n1 vertex \n2 mirror \n3 cyclic"
+            },
+            {
+              "key": "direction",
+              "value": "0",
+              "description": "Integer (click to expand)\n0 forward \n1 backward \n2 backforth \n3 random \n4 still"
+            },
+            {
+              "key": "dot_width",
+              "value": "1",
+              "description": "Integer 1-5"
+            },
+            {
+              "key": "dot_spacing",
+              "value": "1",
+              "description": "Integer 1-10"
+            },
+            {
+              "key": "dotBlur",
+              "value": "1",
+              "description": "Integer 0-255"
+            },
+            {
+              "key": "motion_range",
+              "value": "10",
+              "description": "Integer 0-255"
+            },
+            {
+              "key": "color1",
+              "value": "FF0000",
+              "description": "Hex String RRGGBB"
+            },
+            {
+              "key": "color2",
+              "value": "0000FF",
+              "description": "Hex String RRGGBB"
+            },
+            {
+              "key": "color3",
+              "value": "0000FF",
+              "description": "Hex String RRGGBB"
+            },
+            {
+              "key": "color4",
+              "value": "FF0000",
+              "description": "Hex String RRGGBB"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Connect",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/connect?SSID=My WIFI&PASSWORD=My Password",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "connect"
+          ],
+          "query": [
+            {
+              "key": "SSID",
+              "value": "My WIFI",
+              "description": "WIFI SSID"
+            },
+            {
+              "key": "PASSWORD",
+              "value": "My Password",
+              "description": "WIFI Password"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Factory Reset",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/backdoor/reset",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "backdoor",
+            "reset"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://infcub.local"
+    }
+  ]
+}
