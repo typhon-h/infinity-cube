@@ -1,11 +1,11 @@
 {
   "info": {
-    "_postman_id": "f7465991-ab17-4cd5-9170-567c7683e7fb",
+    "_postman_id": "087af20a-568d-4abd-a86a-d7beac7ada77",
     "name": "Infinity Cube",
     "description": "Infinity Cube API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "60795264",
-    "_collection_link": "https://go.postman.co/collection/60795264-f7465991-ab17-4cd5-9170-567c7683e7fb?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/60795264-087af20a-568d-4abd-a86a-d7beac7ada77?source=collection_link"
   },
   "item": [
     {
@@ -42,7 +42,7 @@
     {
       "name": "Set Cube State",
       "request": {
-        "method": "POST",
+        "method": "PUT",
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/led?power=1&intensity=254",
@@ -89,7 +89,7 @@
     {
       "name": "Set Effect State",
       "request": {
-        "method": "POST",
+        "method": "PUT",
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/led/effect?name=0&speed=220&symmetry=0&direction=0&dot_width=1&dot_spacing=1&dotBlur=1&motion_range=10&color1=FF0000&color2=0000FF&color3=0000FF&color4=FF0000",
