@@ -9,6 +9,7 @@
 #include "routes/led.server.h"
 
 #include "../../userpreferences.h"
+#include "../../debug.h"
 
 AsyncWebServer server(PORT); // Reference to web server
 
@@ -43,20 +44,18 @@ boolean connectSoftAP()
   WiFi.mode(WIFI_AP); // Set WiFi mode to Access Point
 
   bool state = WiFi.softAP(DEVICE_NAME);
-  
-  #if IS_DEBUG
+
   if (state)
   {
-    Serial.println("Access Point Enabled");
-    Serial.print("IP address: ");
-    Serial.println(WiFi.softAPIP());
+    DEBUG("Access Point Enabled\n");
+    DEBUG("IP address: ");
+    DEBUG("%s\n", WiFi.softAPIP().toString().c_str());
   }
   else
   {
-    Serial.println("Something went wrong...");
-    Serial.println("Could not initialise Access Point");
+    DEBUG("Something went wrong...\n");
+    DEBUG("Could not initialise Access Point\n");
   }
-  #endif
 
   return state;
 }
@@ -76,20 +75,16 @@ boolean connectWifi()
   WiFi.begin(preferences.getString(SSID_PREF, ""), preferences.getString(PASSWORD_PREF, ""));
   preferences.end();
 
-  #if IS_DEBUG
-  Serial.println("");
-  Serial.println("Connecting to WiFi");
+  DEBUG("\nConnecting to WiFi\n");
   // Wait for connection
-  Serial.print("Connecting...");
-  #endif
+  DEBUG("Connecting...");
 
   int i = 0;
   while (WiFi.status() != WL_CONNECTED)
   {
     delay(500);
-    #if IS_DEBUG
-    Serial.print(".");
-    #endif
+    DEBUG(".");
+
     if (i > 20)
     {
       state = false;
@@ -100,18 +95,14 @@ boolean connectWifi()
 
   if (state)
   {
-    #if IS_DEBUG
-    Serial.print("\nConnected to ");
-    Serial.println(WiFi.SSID());
-    Serial.print("IP address: ");
-    Serial.println(WiFi.localIP());
-    #endif
+    DEBUG("\nConnected to ");
+    DEBUG("%s\n", WiFi.SSID());
+    DEBUG("IP address: ");
+    DEBUG("%s\n", WiFi.localIP().toString().c_str());
   }
   else
   {
-    #if IS_DEBUG
-    Serial.println("Connection Failed\n");
-    #endif
+    DEBUG("Connection Failed\n\n");
     WiFi.disconnect();
 
     state = connectSoftAP();

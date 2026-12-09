@@ -7,6 +7,7 @@
 
 #define FASTLED_INTERNAL
 #include "FastLED.h"
+#include "debug.h"
 
 /// @file FastLED.cpp
 /// Central source file for FastLED, implements the CFastLED class/object
@@ -83,22 +84,13 @@ void CFastLED::show(uint8_t scale)
         }
         pCur->showLeds(scale);
         pCur->setDither(d);
-        #if IS_DEBUG
         for (int i = 0; i < pCur->m_nLeds; i++)
         {
-            Serial.print((uint8_t)((pCur->m_Data)[i].r));
-            Serial.print(',');
-            Serial.print((uint8_t)((pCur->m_Data)[i].g));
-            Serial.print(',');
-            Serial.print((uint8_t)((pCur->m_Data)[i].b));
-            Serial.print(',');
+            DEBUG("%u,%u,%u", (uint8_t)((pCur->m_Data)[i].r), (uint8_t)((pCur->m_Data)[i].g), (uint8_t)((pCur->m_Data)[i].b));
         }
-        #endif
         pCur = pCur->next();
     }
-    #if IS_DEBUG
-    Serial.print('\n');
-    #endif
+    DEBUG('\n');
     countFPS();
 }
 
