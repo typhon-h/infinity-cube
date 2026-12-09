@@ -12,9 +12,9 @@
 
 #define LED_PIN 13 // TODO: Set pin
 #define LED_TYPE NEOPIXEL
-#define MAX_CURRENT_MA 2000 // TODO: Determine max draw - probably 2500ish
+#define MAX_CURRENT_MA 2400
 #define LED_OPERATING_V 5
-#define DEFAULT_INTENSITY 254
+#define DEFAULT_INTENSITY 254 // alexa goes weird when passed 255 intensity so cap at 254
 #define DEFAULT_SATURATION 255
 #define SEGMENT_OPACITY 255
 

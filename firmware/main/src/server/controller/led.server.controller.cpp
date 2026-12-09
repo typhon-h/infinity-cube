@@ -22,7 +22,7 @@ void activeEffect(AsyncWebServerRequest *request)
 
     JsonArray colorsArray = body.createNestedArray("color");
 
-    int colors_to_send[4] = {0, 85, 170, 255};
+    int colors_to_send[4] = {0, 85, 170, 255}; // Indexes of colors in the palette to send
 
     for (size_t i = 0; i < 4; i++)
     {
@@ -147,7 +147,7 @@ void setLedState(AsyncWebServerRequest *request)
     if (request->hasParam("intensity"))
     {
         uint8_t intensity = request->arg("intensity").toInt();
-        currentIntensity = min(DEFAULT_INTENSITY, static_cast<int>(intensity)); // alexa goes weird when passed 255 intensity so cap at 254
+        currentIntensity = min(DEFAULT_INTENSITY, static_cast<int>(intensity));
     }
 
     if (request->hasParam("power"))
